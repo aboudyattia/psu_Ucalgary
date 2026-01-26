@@ -1,2 +1,4 @@
-def printf():
-    print("Testing Commits to GitHub Repository")
+# test.py file
+
+def test_function():
+    return True
