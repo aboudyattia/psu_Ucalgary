@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSU UCalgary Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+        header {
+            background: linear-gradient(135deg, #E91E8C 0%, #E94E1B 50%, #F47920 100%);
+            color: #fff;
+            padding: 2rem;
+            text-align: center;
+        }
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo {
+            height: 100px;
+            width: auto;
+        }
+        .logo-tagline {
+            font-size: 1.1rem;
+            font-weight: 500;
+            opacity: 0.95;
+            letter-spacing: 0.5px;
+        }
+        header h1 {
+            font-size: 2.2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            margin-top: 1rem;
+        }
+        nav {
+            background: #E94E1B;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav a {
+            color: #fff;
+            margin: 0 1rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #F9A51A;
+        }
+        main {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        section {
+            margin-bottom: 2.5rem;
+        }
+        section h2 {
+            color: #E94E1B;
+            border-bottom: 3px solid #F47920;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        section p {
+            color: #555;
+            margin-bottom: 1rem;
+        }
+        .about-box {
+            background: linear-gradient(135deg, #fff5f0 0%, #fff 100%);
+            border-left: 4px solid #F47920;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .about-box p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            margin: 0.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #E91E8C 0%, #E94E1B 100%);
+            color: #fff;
+            border: none;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(233, 78, 27, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #E94E1B;
+            border: 2px solid #E94E1B;
+        }
+        .btn-secondary:hover {
+            background: #E94E1B;
+            color: #fff;
+        }
+        .button-group {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        .mission-statement {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #E94E1B;
+            text-align: center;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-left: none;
+            border-top: 2px solid #F47920;
+            border-bottom: 2px solid #F47920;
+        }
+        footer {
+            background: linear-gradient(135deg, #E94E1B 0%, #F47920 50%, #F9A51A 100%);
+            color: #fff;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            margin-top: 2rem;
+        }
+        footer a {
+            color: #fff;
+            text-decoration: underline;
+        }
+        footer a:hover {
+            opacity: 0.8;
+        }
+        footer p {
+            margin: 0.3rem 0;
+        }
+        .footer-links {
+            margin-bottom: 1rem;
+        }
+        .footer-links a {
+            margin: 0 0.5rem;
+        }
+        /* Form Styles */
+        .form-container {
+            background: linear-gradient(135deg, #fff5f0 0%, #fff 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #E94E1B;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #F47920;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #E91E8C 0%, #E94E1B 100%);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(233, 78, 27, 0.4);
+        }
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .form-note {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="public/logo1.png" alt="Project Sunshine Logo" class="logo">
+            <span class="logo-tagline">PSU Chapter Club at University of Calgary</span>
+        </div>
+        <h1>Welcome to Project Sunshine UCalgary</h1>
+    </header>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#check-in">Check In</a>
+        <a href="#volunteer-signup">Volunteer Signup</a>
+        <a href="https://projectsunshine.org" target="_blank">Project Sunshine</a>
+    </nav>
+    <main>
+        <section id="home">
+            <h2>Welcome</h2>
+            <p>Thank you for visiting the Project Sunshine University of Calgary Chapter!</p>
+        </section>
+
+        <section id="about">
+            <h2>What is Project Sunshine?</h2>
+            <p class="mission-statement">
+                "At Project Sunshine, our mission is to deliver the healing power of play to children with medical needs through trained and dedicated volunteers."
+            </p>
+            <div class="about-box">
+                <p>
+                    For over 25 years, Project Sunshine has worked with medical facility and nonprofit partners to create a space for kids to socialize and play. Each year, over 3 million children are hospitalized in the United States, and 30% of chronically ill kids face academic disruption, missing out on instruction and social interactions.
+                </p>
+                <p>
+                    Project Sunshine reaches <strong>250,000 children and families</strong> through programming, mobilizes <strong>18,000 volunteers</strong>, and partners with <strong>500 medical facilities and nonprofits</strong> in 175 cities across the United States, Canada, Israel, and Kenya.
+                </p>
+                <p>
+                    Our UCalgary chapter brings together passionate students who volunteer their time to make a difference in the lives of children in our local community. Whether through hospital visits, crafting care packages, or organizing special events, we strive to bring sunshine into the lives of those who need it most.
+                </p>
+            </div>
+            <div class="button-group">
+                <a href="https://projectsunshine.org" target="_blank" class="btn btn-primary">Visit Project Sunshine</a>
+                <a href="https://projectsunshine.org/volunteer/" target="_blank" class="btn btn-secondary">Become a Volunteer</a>
+            </div>
+        </section>
+
+        <section id="check-in">
+            <h2>Volunteer Check-In</h2>
+            <p>Already a volunteer? Check in here for events and activities!</p>
+            <div class="form-container">
+                <form id="checkin-form">
+                    <div class="form-group">
+                        <label for="checkin-name">Full Name</label>
+                        <input type="text" id="checkin-name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkin-email">Email</label>
+                        <input type="email" id="checkin-email" name="email" placeholder="your.email@ucalgary.ca" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkin-event">Event</label>
+                        <select id="checkin-event" name="event" required>
+                            <option value="">Select an event...</option>
+                            <option value="general-meeting">General Meeting</option>
+                            <option value="hospital-visit">Hospital Visit</option>
+                            <option value="care-package">Care Package Assembly</option>
+                            <option value="fundraiser">Fundraiser Event</option>
+                            <option value="other">Other Activity</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="form-submit">Check In</button>
+                </form>
+                <p class="form-note">Your attendance will be recorded for volunteer hours tracking.</p>
+            </div>
+        </section>
+
+        <section id="volunteer-signup">
+            <h2>Volunteer Signup</h2>
+            <p>Join our UCalgary chapter and help bring sunshine to children in need!</p>
+            <div class="form-container">
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">UCalgary Email</label>
+                        <input type="email" id="signup-email" name="email" placeholder="your.email@ucalgary.ca" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-phone">Phone Number</label>
+                        <input type="tel" id="signup-phone" name="phone" placeholder="(403) 123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-program">Program / Major</label>
+                        <input type="text" id="signup-program" name="program" placeholder="e.g., Nursing, Psychology, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-year">Year of Study</label>
+                        <select id="signup-year" name="year" required>
+                            <option value="">Select your year...</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                            <option value="5+">5th Year+</option>
+                            <option value="grad">Graduate Student</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-interests">Why do you want to volunteer?</label>
+                        <textarea id="signup-interests" name="interests" placeholder="Tell us about yourself and why you're interested in Project Sunshine..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Sign Up to Volunteer</button>
+                </form>
+                <p class="form-note">We'll reach out to you with next steps and upcoming volunteer opportunities!</p>
+            </div>
+        </section>
+
+        <section id="get-involved">
+            <h2>Get Involved</h2>
+            <div class="about-box">
+                <p>
+                    Contribute to our mission to deliver the healing power of play. Whether you dedicate your time as a volunteer, get involved through our chapter activities, or support our work with a donation, there are countless ways for you to make a difference.
+                </p>
+            </div>
+            <div class="button-group">
+                <a href="https://projectsunshine.org/college-volunteers/" target="_blank" class="btn btn-primary">College Volunteers</a>
+                <a href="https://projectsunshine.org/ways-to-give/" target="_blank" class="btn btn-secondary">Ways to Give</a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-links">
+            <a href="https://projectsunshine.org" target="_blank">Project Sunshine</a>
+            <a href="https://projectsunshine.org/about/" target="_blank">About</a>
+            <a href="https://projectsunshine.org/volunteer/" target="_blank">Volunteer</a>
+            <a href="https://projectsunshine.org/ways-to-give/" target="_blank">Donate</a>
+        </div>
+        <p>Project Sunshine UCalgary Chapter</p>
+        <p>&copy; 2026 <a href="https://projectsunshine.org" target="_blank">Project Sunshine</a>. All rights reserved.</p>
+    </footer>
+</body>
+</html>
